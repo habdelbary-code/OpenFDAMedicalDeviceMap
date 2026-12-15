@@ -15,3 +15,5 @@ select = ["E", "F", "I", "B", "UP", "S"]
 testpaths = ["tests"]
 pythonpath = ["."]
 markers = ["e2e: browser tests that need a running app"]
+# Browser tests are slow and need Playwright's Chromium: run them with `pytest -m e2e`.
+addopts = "-m 'not e2e'"

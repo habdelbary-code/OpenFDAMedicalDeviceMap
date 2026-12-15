@@ -112,12 +112,13 @@ export function createCompanies(code, records) {
               type: "button",
               "data-company": c.company_name ?? "",
               "aria-pressed": "false",
-              "aria-label": `${name}: ${headline}. ${detail}. Show these records.`,
               disabled: c.company_name ? false : true,
             },
             el("span", { class: "crow__name", text: name }),
             el("span", { class: "crow__bar" }, bar(c, max)),
             el("span", { class: "crow__count", text: formatCount(c.records) }),
+            // Read after the visible name and count, so the spoken name starts with what is shown.
+            el("span", { class: "visually-hidden", text: ` records. ${headline.replace(/^[^,]*, /, "")}: ${detail}.` }),
           );
           const enter = () => showReadout(c);
           button.addEventListener("mouseenter", enter);

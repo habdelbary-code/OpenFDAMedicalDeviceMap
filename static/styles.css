@@ -397,7 +397,10 @@ button:disabled {
 
 .main {
   display: grid;
+  align-content: start;
   gap: 1.5rem;
+  /* Keeps the footer below the first screen while figures load, so it does not jump. */
+  min-height: calc(100vh - 3.5rem);
   width: 100%;
   max-width: 84rem;
   padding: 2rem var(--pad) 3rem;
