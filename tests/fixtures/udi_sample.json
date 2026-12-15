@@ -1,0 +1,1208 @@
+{
+  "_about": "Real records from the openFDA device UDI endpoint, search product_codes.code:\"FYA\", fetched 2026-12-15, meta.last_updated 2026-12-01. Only change: customer_contacts and gmdn_terms removed from every record. No values altered.",
+  "cases": [
+    "single-use, in distribution",
+    "not labelled single-use, in distribution",
+    "single-use, not in distribution",
+    "not labelled single-use, not in distribution",
+    "kit, single-use",
+    "two product codes",
+    "four product codes",
+    "primary DI with leading zero",
+    "no version_or_model_number"
+  ],
+  "results": [
+    {
+      "has_donation_id_number": "false",
+      "mri_safety": "Labeling does not contain MRI Safety Information",
+      "record_status": "Published",
+      "is_labeled_as_nrl": "false",
+      "is_rx": "false",
+      "commercial_distribution_status": "In Commercial Distribution",
+      "device_description": "The SFT Surgical Gown is a device that is intended to be worn by operating room personnel during surgical procedures to protect both the surgical patient and the operating room personnel from transfer of microorganisms, body fluids, and particulate material. The SFT Surgical Gown is is made from SPF material, and is full length, constructed with raglan sleeves, hook and loop neck closures, and tie waist closures. The gowns come with sterile.",
+      "public_device_record_key": "000dcb63-66e9-40e2-9a09-65124884e4ea",
+      "has_serial_number": "false",
+      "public_version_date": "2021-04-07",
+      "sterilization": {
+        "is_sterile": "true",
+        "is_sterilization_prior_use": "false"
+      },
+      "is_direct_marking_exempt": "false",
+      "public_version_number": "3",
+      "labeler_duns_number": "658023890",
+      "is_labeled_as_no_nrl": "true",
+      "identifiers": [
+        {
+          "id": "14710415369342",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "04710415369345",
+          "quantity_per_package": "25",
+          "package_status": "In Commercial Distribution",
+          "package_type": "Carton"
+        },
+        {
+          "id": "04710415369345",
+          "type": "Primary",
+          "issuing_agency": "GS1"
+        }
+      ],
+      "is_single_use": "true",
+      "is_otc": "true",
+      "version_or_model_number": "JCSG94100M",
+      "has_manufacturing_date": "false",
+      "brand_name": "SFT Surgical Gown (Sterile)-M",
+      "is_combination_product": "false",
+      "is_kit": "false",
+      "product_codes": [
+        {
+          "code": "FYA",
+          "name": "Gown, Surgical",
+          "openfda": {
+            "device_name": "Gown, Surgical",
+            "medical_specialty_description": "General, Plastic Surgery",
+            "regulation_number": "878.4040",
+            "device_class": "2"
+          }
+        }
+      ],
+      "device_count_in_base_package": "1",
+      "is_pm_exempt": "false",
+      "has_lot_or_batch_number": "true",
+      "company_name": "MEDTECS (TAIWAN) CORP.",
+      "public_version_status": "Update",
+      "has_expiration_date": "false",
+      "is_hct_p": "false",
+      "publish_date": "2020-11-26"
+    },
+    {
+      "has_donation_id_number": "false",
+      "mri_safety": "Labeling does not contain MRI Safety Information",
+      "record_status": "Published",
+      "is_labeled_as_nrl": "false",
+      "is_rx": "false",
+      "commercial_distribution_status": "In Commercial Distribution",
+      "device_description": "GOWN,SURGEON,BLCKADE,2PLY,CBLU,BARCDE,LG",
+      "public_device_record_key": "00d4138e-86d4-4502-9cfe-1ee6b44d06d7",
+      "has_serial_number": "false",
+      "public_version_date": "2022-06-21",
+      "sterilization": {
+        "is_sterile": "false",
+        "is_sterilization_prior_use": "true",
+        "sterilization_methods": "Moist Heat or Steam Sterilization"
+      },
+      "is_direct_marking_exempt": "false",
+      "public_version_number": "1",
+      "labeler_duns_number": "025460908",
+      "is_labeled_as_no_nrl": "true",
+      "identifiers": [
+        {
+          "id": "10888277419612",
+          "type": "Primary",
+          "issuing_agency": "GS1"
+        }
+      ],
+      "is_single_use": "false",
+      "is_otc": "true",
+      "version_or_model_number": "MDTZ1196903E",
+      "has_manufacturing_date": "false",
+      "brand_name": "Medline",
+      "is_combination_product": "false",
+      "is_kit": "false",
+      "product_codes": [
+        {
+          "code": "FYA",
+          "name": "GOWN, SURGICAL",
+          "openfda": {
+            "device_name": "Gown, Surgical",
+            "medical_specialty_description": "General, Plastic Surgery",
+            "regulation_number": "878.4040",
+            "device_class": "2"
+          }
+        }
+      ],
+      "device_count_in_base_package": "1",
+      "is_pm_exempt": "false",
+      "has_lot_or_batch_number": "true",
+      "catalog_number": "MDTZ1196903E",
+      "company_name": "MEDLINE INDUSTRIES, INC.",
+      "public_version_status": "New",
+      "has_expiration_date": "false",
+      "is_hct_p": "false",
+      "publish_date": "2022-06-11"
+    },
+    {
+      "has_donation_id_number": "false",
+      "mri_safety": "Labeling does not contain MRI Safety Information",
+      "record_status": "Published",
+      "is_labeled_as_nrl": "false",
+      "is_rx": "false",
+      "commercial_distribution_status": "Not in Commercial Distribution",
+      "device_description": "Set-in Sleeve AAMI 3 Sterile Surgical Gown, Size XL",
+      "public_device_record_key": "05002437-0856-4777-8465-d18fe1c5dfdb",
+      "has_serial_number": "false",
+      "public_version_date": "2026-05-01",
+      "commercial_distribution_end_date": "2025-11-20",
+      "sterilization": {
+        "is_sterile": "true",
+        "is_sterilization_prior_use": "false"
+      },
+      "is_direct_marking_exempt": "false",
+      "public_version_number": "4",
+      "labeler_duns_number": "134472476",
+      "is_labeled_as_no_nrl": "false",
+      "identifiers": [
+        {
+          "id": "10326053117609",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "00326053117602",
+          "quantity_per_package": "28",
+          "package_discontinue_date": "2025-11-20",
+          "package_status": "Not in Commercial Distribution"
+        },
+        {
+          "id": "00326053117602",
+          "type": "Primary",
+          "issuing_agency": "GS1"
+        }
+      ],
+      "is_single_use": "true",
+      "is_otc": "false",
+      "version_or_model_number": "66-3130-S",
+      "has_manufacturing_date": "true",
+      "brand_name": "SurgiPlus",
+      "is_combination_product": "false",
+      "is_kit": "false",
+      "product_codes": [
+        {
+          "code": "FYA",
+          "name": "Gown, Surgical",
+          "openfda": {
+            "device_name": "Gown, Surgical",
+            "medical_specialty_description": "General, Plastic Surgery",
+            "regulation_number": "878.4040",
+            "device_class": "2"
+          }
+        }
+      ],
+      "device_count_in_base_package": "1",
+      "is_pm_exempt": "false",
+      "has_lot_or_batch_number": "true",
+      "catalog_number": "382965",
+      "company_name": "Resource Optimization & Innovation, L.L.C.",
+      "public_version_status": "Update",
+      "has_expiration_date": "true",
+      "is_hct_p": "false",
+      "publish_date": "2020-09-15"
+    },
+    {
+      "has_donation_id_number": "false",
+      "mri_safety": "Labeling does not contain MRI Safety Information",
+      "record_status": "Published",
+      "is_labeled_as_nrl": "false",
+      "is_rx": "true",
+      "commercial_distribution_status": "Not in Commercial Distribution",
+      "device_description": "3 STD LARGE GOWN PACK",
+      "public_device_record_key": "00b5a630-33b9-457b-a630-6908e8ff935f",
+      "has_serial_number": "false",
+      "public_version_date": "2021-04-07",
+      "commercial_distribution_end_date": "2020-06-03",
+      "sterilization": {
+        "is_sterile": "true",
+        "is_sterilization_prior_use": "false"
+      },
+      "is_direct_marking_exempt": "false",
+      "public_version_number": "4",
+      "labeler_duns_number": "069936106",
+      "is_labeled_as_no_nrl": "false",
+      "identifiers": [
+        {
+          "id": "00812564033703",
+          "type": "Primary",
+          "issuing_agency": "GS1"
+        }
+      ],
+      "is_single_use": "false",
+      "is_otc": "false",
+      "version_or_model_number": "124206",
+      "has_manufacturing_date": "true",
+      "brand_name": "NOVO Health Services, LLC",
+      "is_combination_product": "false",
+      "is_kit": "false",
+      "product_codes": [
+        {
+          "code": "FYA",
+          "name": "Gown, Surgical",
+          "openfda": {
+            "device_name": "Gown, Surgical",
+            "medical_specialty_description": "General, Plastic Surgery",
+            "regulation_number": "878.4040",
+            "device_class": "2"
+          }
+        }
+      ],
+      "premarket_submissions": [
+        {
+          "submission_number": "K090383",
+          "supplement_number": "000"
+        }
+      ],
+      "device_count_in_base_package": "1",
+      "is_pm_exempt": "false",
+      "has_lot_or_batch_number": "true",
+      "catalog_number": "124206",
+      "company_name": "NOVO HEALTH SERVICES, LLC",
+      "public_version_status": "Update",
+      "has_expiration_date": "false",
+      "is_hct_p": "false",
+      "publish_date": "2018-09-24",
+      "device_sizes": [
+        {
+          "type": "Weight",
+          "value": "4.1",
+          "unit": "Pound"
+        },
+        {
+          "type": "Width",
+          "value": "13.75",
+          "unit": "Inch"
+        },
+        {
+          "type": "Height",
+          "value": "10.5",
+          "unit": "Inch"
+        }
+      ]
+    },
+    {
+      "has_donation_id_number": "false",
+      "mri_safety": "Labeling does not contain MRI Safety Information",
+      "record_status": "Published",
+      "is_labeled_as_nrl": "false",
+      "is_rx": "false",
+      "commercial_distribution_status": "In Commercial Distribution",
+      "device_description": "PACK,UNIVERSAL,SPLIT,SIRUS",
+      "public_device_record_key": "0385cd80-1ba0-4a5b-98e1-a41173e8dc80",
+      "has_serial_number": "false",
+      "storage": [
+        {
+          "type": "Special Storage Condition, Specify",
+          "special_conditions": "The contents of this package may burn if exposed to a flame or extremely hot object. Avoid contact with an open flame or high intensity heat source."
+        }
+      ],
+      "public_version_date": "2022-06-17",
+      "sterilization": {
+        "is_sterile": "true",
+        "is_sterilization_prior_use": "false"
+      },
+      "is_direct_marking_exempt": "true",
+      "public_version_number": "5",
+      "labeler_duns_number": "025460908",
+      "is_labeled_as_no_nrl": "true",
+      "identifiers": [
+        {
+          "id": "40080196308201",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "10080196308200",
+          "quantity_per_package": "4",
+          "package_status": "In Commercial Distribution"
+        },
+        {
+          "id": "10080196308200",
+          "type": "Primary",
+          "issuing_agency": "GS1"
+        }
+      ],
+      "is_single_use": "true",
+      "is_otc": "true",
+      "version_or_model_number": "DYNJP1060S",
+      "has_manufacturing_date": "true",
+      "brand_name": "Medline",
+      "is_combination_product": "false",
+      "is_kit": "true",
+      "product_codes": [
+        {
+          "code": "KKK",
+          "name": "SUDAN IV",
+          "openfda": {
+            "device_name": "Sudan Iv",
+            "medical_specialty_description": "Hematology",
+            "regulation_number": "864.1850",
+            "device_class": "1"
+          }
+        },
+        {
+          "code": "FYA",
+          "name": "GOWN, SURGICAL",
+          "openfda": {
+            "device_name": "Gown, Surgical",
+            "medical_specialty_description": "General, Plastic Surgery",
+            "regulation_number": "878.4040",
+            "device_class": "2"
+          }
+        },
+        {
+          "code": "LRO",
+          "name": "General surgery tray",
+          "openfda": {
+            "device_name": "General Surgery Tray",
+            "medical_specialty_description": "General, Plastic Surgery",
+            "regulation_number": "878.4370",
+            "device_class": "2"
+          }
+        },
+        {
+          "code": "KKX",
+          "name": "Drape, surgical",
+          "openfda": {
+            "device_name": "Drape, Surgical, Antimicrobial",
+            "medical_specialty_description": "General, Plastic Surgery",
+            "regulation_number": "878.4370",
+            "device_class": "2"
+          }
+        }
+      ],
+      "device_count_in_base_package": "1",
+      "is_pm_exempt": "false",
+      "has_lot_or_batch_number": "true",
+      "catalog_number": "DYNJP1060S",
+      "company_name": "MEDLINE INDUSTRIES, INC.",
+      "public_version_status": "Update",
+      "has_expiration_date": "false",
+      "is_hct_p": "false",
+      "publish_date": "2016-10-14"
+    },
+    {
+      "has_donation_id_number": "false",
+      "mri_safety": "Labeling does not contain MRI Safety Information",
+      "record_status": "Published",
+      "is_labeled_as_nrl": "false",
+      "is_rx": "true",
+      "commercial_distribution_status": "Not in Commercial Distribution",
+      "device_description": "L3 PREMIUM GOWN XXLG W/TWL",
+      "public_device_record_key": "06229df5-fe52-43df-8811-b6759da04d0d",
+      "has_serial_number": "false",
+      "public_version_date": "2021-04-07",
+      "commercial_distribution_end_date": "2020-06-02",
+      "sterilization": {
+        "is_sterile": "true",
+        "is_sterilization_prior_use": "false"
+      },
+      "is_direct_marking_exempt": "false",
+      "public_version_number": "4",
+      "labeler_duns_number": "069936106",
+      "is_labeled_as_no_nrl": "false",
+      "identifiers": [
+        {
+          "id": "00812564037473",
+          "type": "Primary",
+          "issuing_agency": "GS1"
+        }
+      ],
+      "is_single_use": "false",
+      "is_otc": "false",
+      "version_or_model_number": "515000",
+      "has_manufacturing_date": "true",
+      "brand_name": "NOVO Health Services, LLC",
+      "is_combination_product": "false",
+      "is_kit": "false",
+      "product_codes": [
+        {
+          "code": "FRL",
+          "name": "Fiber, Medical, Absorbent",
+          "openfda": {
+            "device_name": "Fiber, Medical, Absorbent",
+            "medical_specialty_description": "General Hospital",
+            "regulation_number": "880.5300",
+            "device_class": "1"
+          }
+        },
+        {
+          "code": "FYA",
+          "name": "Gown, Surgical",
+          "openfda": {
+            "device_name": "Gown, Surgical",
+            "medical_specialty_description": "General, Plastic Surgery",
+            "regulation_number": "878.4040",
+            "device_class": "2"
+          }
+        }
+      ],
+      "premarket_submissions": [
+        {
+          "submission_number": "K031933",
+          "supplement_number": "000"
+        }
+      ],
+      "device_count_in_base_package": "1",
+      "is_pm_exempt": "false",
+      "has_lot_or_batch_number": "true",
+      "catalog_number": "515000",
+      "company_name": "NOVO HEALTH SERVICES, LLC",
+      "public_version_status": "Update",
+      "has_expiration_date": "false",
+      "is_hct_p": "false",
+      "publish_date": "2018-09-24",
+      "device_sizes": [
+        {
+          "type": "Weight",
+          "value": "1.2",
+          "unit": "Pound"
+        },
+        {
+          "type": "Width",
+          "value": "7",
+          "unit": "Inch"
+        },
+        {
+          "type": "Height",
+          "value": "2.5",
+          "unit": "Inch"
+        }
+      ]
+    },
+    {
+      "has_donation_id_number": "false",
+      "mri_safety": "Labeling does not contain MRI Safety Information",
+      "record_status": "Published",
+      "is_labeled_as_nrl": "false",
+      "is_rx": "true",
+      "commercial_distribution_status": "In Commercial Distribution",
+      "device_description": "Indication For Use: Surgical Procedure Packs is a kit for oral implantology, used by dental professionals when performing surgical procedures. \nSurgical Procedure Packs are composed of disposable devices intended for professional use in preparing the operating environment with protective coverings and clothes that aid in maintaining cleanliness and limiting risk of contamination during various types of medical and/or dental surgeries.\nSurgical Procedure Packs may be packages as a combination of any of the following components: \n- Surgical gowns (various models) with or without hand towels\n- Surgical Drapes:\n- Mayo drape\n- Absorbent/liquid proof drapes (with or without adhesive)\n- Adhesive side drape\n- Liquid repellent drape with or without adhesive\n- Face mask\n- Protective caps\n- Sheath/tubing sleeve\n- Surgical aspirator with adaptor\n- Surgical gauze\n- Disinfection sponge and/or basin\n- Adhesive films\n- Syringe\n- Needles\n- Single-use scalpel\n- Small dental mirror/dental explorer/tweezer\n- Irrigation/infusion line\n- Stopcock and ramp for infusion\n- Waste bag for contaminated material\n- Bone collector\n- Saliva ejector\n- Basin\n- Medical paper\nPossible combination of any of the devices mentioned are identified with different UDI code listed in the section \"Package DI\"\nModel Number:\nX = alphabetic character\nYYYY= n° of 4 number character",
+      "public_device_record_key": "183a0d1f-653a-41dc-ae2f-58e5d39bea87",
+      "has_serial_number": "false",
+      "public_version_date": "2022-06-17",
+      "sterilization": {
+        "is_sterile": "true",
+        "is_sterilization_prior_use": "false"
+      },
+      "is_direct_marking_exempt": "false",
+      "public_version_number": "9",
+      "labeler_duns_number": "447696675",
+      "is_labeled_as_no_nrl": "false",
+      "identifiers": [
+        {
+          "id": "8056646500239",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "6",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.T0010.00"
+        },
+        {
+          "id": "08056646500222",
+          "type": "Primary",
+          "issuing_agency": "GS1"
+        },
+        {
+          "id": "8056646500246",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "6",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.T0001.00"
+        },
+        {
+          "id": "8056646500352",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "6",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.T0013.00"
+        },
+        {
+          "id": "8056646500253",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "6",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.T0002.00"
+        },
+        {
+          "id": "8056646500260",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "6",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.T0107.00"
+        },
+        {
+          "id": "8056646500277",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "6",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.T0108.00"
+        },
+        {
+          "id": "8056646500284",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "10",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.T0105.00"
+        },
+        {
+          "id": "8056646500291",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "10",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.S5621.00"
+        },
+        {
+          "id": "8056646500307",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "6",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.S4671.00"
+        },
+        {
+          "id": "8056646500314",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "6",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.S4041.00"
+        },
+        {
+          "id": "8056646500321",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "1",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.S4096.00"
+        },
+        {
+          "id": "8056646500338",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "1",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.S4061.00"
+        },
+        {
+          "id": "8056646500345",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "6",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.T0003.00"
+        },
+        {
+          "id": "8056646500437",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "5",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.S9539.00"
+        },
+        {
+          "id": "8056646500420",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "25",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.S9950.00"
+        },
+        {
+          "id": "8056646500413",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "100",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.S9308.00"
+        },
+        {
+          "id": "8056646500406",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "20",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.S9307.00"
+        },
+        {
+          "id": "8056646500390",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "50",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.S9306.00"
+        },
+        {
+          "id": "8056646500383",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "2",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E0052.00"
+        },
+        {
+          "id": "8056646500376",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "8",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.S6007.00"
+        },
+        {
+          "id": "8056646500369",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "5",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.S5557.00"
+        },
+        {
+          "id": "8056646500451",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "5",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E0246.00"
+        },
+        {
+          "id": "8056646500444",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "5",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E0253.00"
+        },
+        {
+          "id": "8056646500475",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "5",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.S9184.00"
+        },
+        {
+          "id": "8056646500468",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "10",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.S8303.00"
+        },
+        {
+          "id": "80566465000505",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "5",
+          "package_discontinue_date": "2016-12-12",
+          "package_status": "Not in Commercial Distribution",
+          "package_type": "12.E0054.00"
+        },
+        {
+          "id": "805664650505",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "5",
+          "package_discontinue_date": "2016-12-12",
+          "package_status": "Not in Commercial Distribution",
+          "package_type": "12.E0054.00"
+        },
+        {
+          "id": "8056646500505",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "5",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E0054.00"
+        },
+        {
+          "id": "8056646500512",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "10",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.S8891.00"
+        },
+        {
+          "id": "08056646500529",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "30",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.S9835.00"
+        },
+        {
+          "id": "08056646500536",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "15",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E0777.00"
+        },
+        {
+          "id": "08056646500543",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "10",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E0815.00"
+        },
+        {
+          "id": "08056646500550",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "10",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.S8317.00"
+        },
+        {
+          "id": "08056646500567",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "10",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E0276.00"
+        },
+        {
+          "id": "08056646500581",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "6",
+          "package_discontinue_date": "2017-11-07",
+          "package_status": "Not in Commercial Distribution",
+          "package_type": "12.E0960.00"
+        },
+        {
+          "id": "08056646500635",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "15",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E1318.00"
+        },
+        {
+          "id": "08056646500628",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "10",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E1248.00"
+        },
+        {
+          "id": "08056646500611",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "10",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E1202.00"
+        },
+        {
+          "id": "08056646500574",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "6",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E0960.00"
+        },
+        {
+          "id": "08056646500604",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "20",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E1276.00"
+        },
+        {
+          "id": "08056646500598",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "8",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E1186.00"
+        },
+        {
+          "id": "08056646500659",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "20",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E0646.00"
+        },
+        {
+          "id": "08056646500666",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "5",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E1407.00"
+        },
+        {
+          "id": "08056646500642",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "6",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E1338.00"
+        },
+        {
+          "id": "08056646500673",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "6",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.S9671.00"
+        },
+        {
+          "id": "08056646500680",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "25",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E1591.00"
+        },
+        {
+          "id": "08056646500697",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "12",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E1561.00"
+        },
+        {
+          "id": "08056646500826",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "2",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E1619.00"
+        },
+        {
+          "id": "08056646500819",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "15",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.S6003.00"
+        },
+        {
+          "id": "08056646500802",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "8",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.S4913.00"
+        },
+        {
+          "id": "08056646500796",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "5",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.S8382.00"
+        },
+        {
+          "id": "08056646500789",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "8",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E2619.00"
+        },
+        {
+          "id": "08056646500772",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "40",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E2468.00"
+        },
+        {
+          "id": "08056646500765",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "10",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E2458.00"
+        },
+        {
+          "id": "08056646500758",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "8",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E2354.00"
+        },
+        {
+          "id": "08056646500734",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "6",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E1857.00"
+        },
+        {
+          "id": "08056646500727",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "20",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E2068.00"
+        },
+        {
+          "id": "08056646500710",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "8",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E1910.00"
+        },
+        {
+          "id": "08056646500703",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "08056646500222",
+          "quantity_per_package": "6",
+          "package_status": "In Commercial Distribution",
+          "package_type": "12.E1805.00"
+        }
+      ],
+      "is_single_use": "true",
+      "is_otc": "false",
+      "version_or_model_number": "12.XYYYY.00",
+      "has_manufacturing_date": "false",
+      "brand_name": "SURGICAL PROCEDURE PACK",
+      "is_combination_product": "true",
+      "is_kit": "false",
+      "product_codes": [
+        {
+          "code": "LRO",
+          "name": "General Surgery Tray (Kit)",
+          "openfda": {
+            "device_name": "General Surgery Tray",
+            "medical_specialty_description": "General, Plastic Surgery",
+            "regulation_number": "878.4370",
+            "device_class": "2"
+          }
+        },
+        {
+          "code": "KKX",
+          "name": "Drape, Surgical",
+          "openfda": {
+            "device_name": "Drape, Surgical, Antimicrobial",
+            "medical_specialty_description": "General, Plastic Surgery",
+            "regulation_number": "878.4370",
+            "device_class": "2"
+          }
+        },
+        {
+          "code": "FYA",
+          "name": "Gown, Surgical",
+          "openfda": {
+            "device_name": "Gown, Surgical",
+            "medical_specialty_description": "General, Plastic Surgery",
+            "regulation_number": "878.4040",
+            "device_class": "2"
+          }
+        },
+        {
+          "code": "FXX",
+          "name": "Mask, Surgical",
+          "openfda": {
+            "device_name": "Mask, Surgical",
+            "medical_specialty_description": "General, Plastic Surgery",
+            "regulation_number": "878.4040",
+            "device_class": "2"
+          }
+        }
+      ],
+      "premarket_submissions": [
+        {
+          "submission_number": "K110724",
+          "supplement_number": "000"
+        }
+      ],
+      "device_count_in_base_package": "1",
+      "is_pm_exempt": "false",
+      "has_lot_or_batch_number": "true",
+      "company_name": "OMNIA SRL",
+      "public_version_status": "Update",
+      "has_expiration_date": "true",
+      "is_hct_p": "false",
+      "publish_date": "2016-07-07"
+    },
+    {
+      "has_donation_id_number": "false",
+      "mri_safety": "Labeling does not contain MRI Safety Information",
+      "record_status": "Published",
+      "is_labeled_as_nrl": "false",
+      "is_rx": "false",
+      "commercial_distribution_status": "In Commercial Distribution",
+      "device_description": "Surgical Gown, Double Extra Large, AAMI Level 3",
+      "public_device_record_key": "004c7b40-e8be-4f43-98c7-2ee1643990df",
+      "has_serial_number": "false",
+      "public_version_date": "2022-03-22",
+      "sterilization": {
+        "is_sterile": "true",
+        "is_sterilization_prior_use": "false"
+      },
+      "is_direct_marking_exempt": "false",
+      "public_version_number": "1",
+      "labeler_duns_number": "969785539",
+      "is_labeled_as_no_nrl": "true",
+      "identifiers": [
+        {
+          "id": "10850038889040",
+          "type": "Package",
+          "issuing_agency": "GS1",
+          "unit_of_use_id": "00850038889043",
+          "quantity_per_package": "40",
+          "package_status": "In Commercial Distribution",
+          "package_type": "Case"
+        },
+        {
+          "id": "00850038889043",
+          "type": "Primary",
+          "issuing_agency": "GS1"
+        }
+      ],
+      "is_single_use": "true",
+      "is_otc": "false",
+      "version_or_model_number": "MDSurg3-XXL",
+      "has_manufacturing_date": "true",
+      "brand_name": "Maddox Defense",
+      "is_combination_product": "false",
+      "is_kit": "false",
+      "product_codes": [
+        {
+          "code": "FYA",
+          "name": "Gown, Surgical",
+          "openfda": {
+            "device_name": "Gown, Surgical",
+            "medical_specialty_description": "General, Plastic Surgery",
+            "regulation_number": "878.4040",
+            "device_class": "2"
+          }
+        }
+      ],
+      "device_count_in_base_package": "1",
+      "is_pm_exempt": "false",
+      "has_lot_or_batch_number": "true",
+      "company_name": "Maddox Defense Inc.",
+      "public_version_status": "New",
+      "has_expiration_date": "true",
+      "is_hct_p": "false",
+      "publish_date": "2022-03-14"
+    },
+    {
+      "has_donation_id_number": "false",
+      "mri_safety": "Labeling does not contain MRI Safety Information",
+      "record_status": "Published",
+      "is_labeled_as_nrl": "false",
+      "is_rx": "false",
+      "commercial_distribution_status": "Not in Commercial Distribution",
+      "device_description": "Zhende AAMI3 Surgical Gown with Reinforcement, 45g/m2 SMS, Level 3, AAMI3,FDA Registered, 26 Packs, Size XL",
+      "public_device_record_key": "abd8a33e-9bc4-4b4e-ad13-780770d2fc7e",
+      "has_serial_number": "false",
+      "public_version_date": "2026-03-31",
+      "commercial_distribution_end_date": "2025-01-01",
+      "sterilization": {
+        "is_sterile": "true",
+        "is_sterilization_prior_use": "false"
+      },
+      "is_direct_marking_exempt": "false",
+      "public_version_number": "2",
+      "labeler_duns_number": "056757726",
+      "is_labeled_as_no_nrl": "false",
+      "identifiers": [
+        {
+          "id": "00850006820276",
+          "type": "Primary",
+          "issuing_agency": "GS1"
+        }
+      ],
+      "is_single_use": "true",
+      "is_otc": "false",
+      "has_manufacturing_date": "true",
+      "brand_name": "BGEcare",
+      "is_combination_product": "false",
+      "is_kit": "false",
+      "product_codes": [
+        {
+          "code": "FYA",
+          "name": "Gown, Surgical",
+          "openfda": {
+            "device_name": "Gown, Surgical",
+            "medical_specialty_description": "General, Plastic Surgery",
+            "regulation_number": "878.4040",
+            "device_class": "2"
+          }
+        }
+      ],
+      "device_count_in_base_package": "1",
+      "is_pm_exempt": "false",
+      "has_lot_or_batch_number": "true",
+      "company_name": "Boston Bgecare Inc",
+      "public_version_status": "Update",
+      "has_expiration_date": "true",
+      "is_hct_p": "false",
+      "publish_date": "2023-11-19"
+    }
+  ]
+}
