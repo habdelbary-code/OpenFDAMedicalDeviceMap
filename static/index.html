@@ -4,11 +4,126 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Single-Use Device Map</title>
+  <meta name="description" content="For each medical device type, the share of products on the US market that their makers declare single-use, from FDA device data published by openFDA.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/js/app.js"></script>
 </head>
 <body>
-  <main>
-    <h1>Single-Use Device Map</h1>
-    <p>This page is being built. The data is available from the <a href="/api/product-codes">API</a>, which is described in the <a href="/docs">API documentation</a>.</p>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <p class="site-name"><a href="/">Single-Use Device Map</a></p>
+      <nav aria-label="Site">
+        <ul class="nav">
+          <li><a href="#method">Method</a></li>
+          <li><a href="https://github.com/habdelbary-code/OpenFDAMedicalDeviceMap">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <h1>Which medical devices are made to be used once?</h1>
+    <p class="intro">For each device type, this page shows the share of products on the US market that their makers declare single-use.</p>
+    <p class="sample-notice"><strong>SAMPLE</strong> The figures below are placeholders for checking the layout. They are not results.</p>
+
+    <section class="results" aria-labelledby="results-heading">
+      <h2 id="results-heading" class="visually-hidden">Results by device type</h2>
+
+      <ul class="legend" aria-label="Key">
+        <li>
+          <svg class="legend__swatch" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+            <rect class="cell cell--single" x="0" y="0" width="12" height="12"></rect>
+          </svg>
+          Single-use
+        </li>
+        <li>
+          <svg class="legend__swatch" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+            <rect class="cell cell--other" x="0.75" y="0.75" width="10.5" height="10.5"></rect>
+          </svg>
+          Not labelled single-use
+        </li>
+      </ul>
+
+      <section class="family" aria-labelledby="family-sample-a">
+        <h3 class="family__name" id="family-sample-a">Sample family A <span class="sample-tag">SAMPLE</span></h3>
+        <ul class="rows">
+          <li class="row" data-share="0.7">
+            <div class="row__id">
+              <span class="row__code">AAA</span>
+              <span class="row__role">Original</span>
+            </div>
+            <div class="row__strip" data-strip></div>
+            <p class="row__figure"><span class="row__pct">70%</span> <span class="sample-tag">SAMPLE</span></p>
+            <p class="row__count">1,000 records</p>
+            <button class="row__toggle" type="button" aria-expanded="false" aria-controls="details-aaa">
+              Details<span class="visually-hidden"> for AAA</span>
+            </button>
+            <div class="row__details" id="details-aaa" hidden>
+              <p><span class="sample-tag">SAMPLE</span> 300 records not labelled single-use, from 12 companies. 40 records are kits.</p>
+            </div>
+          </li>
+          <li class="row" data-share="0.4">
+            <div class="row__id">
+              <span class="row__code">AAB</span>
+              <span class="row__role">Reprocessed</span>
+            </div>
+            <div class="row__strip" data-strip></div>
+            <p class="row__figure"><span class="row__pct">40%</span> <span class="sample-tag">SAMPLE</span></p>
+            <p class="row__count">250 records</p>
+            <button class="row__toggle" type="button" aria-expanded="false" aria-controls="details-aab">
+              Details<span class="visually-hidden"> for AAB</span>
+            </button>
+            <div class="row__details" id="details-aab" hidden>
+              <p><span class="sample-tag">SAMPLE</span> 150 records not labelled single-use, from 3 companies. No kits.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="family" aria-labelledby="family-sample-b">
+        <h3 class="family__name" id="family-sample-b">Sample family B <span class="sample-tag">SAMPLE</span></h3>
+        <ul class="rows">
+          <li class="row" data-share="0.95">
+            <div class="row__id">
+              <span class="row__code">BBA</span>
+              <span class="row__role">Original</span>
+            </div>
+            <div class="row__strip" data-strip></div>
+            <p class="row__figure"><span class="row__pct">95%</span> <span class="sample-tag">SAMPLE</span></p>
+            <p class="row__count">5,000 records</p>
+            <button class="row__toggle" type="button" aria-expanded="false" aria-controls="details-bba">
+              Details<span class="visually-hidden"> for BBA</span>
+            </button>
+            <div class="row__details" id="details-bba" hidden>
+              <p><span class="sample-tag">SAMPLE</span> 250 records not labelled single-use, from 20 companies. 100 records are kits.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </section>
+
+    <section id="method" class="method" aria-labelledby="method-heading" tabindex="-1">
+      <h2 id="method-heading">What these figures can and cannot tell you</h2>
+      <ul>
+        <li>These are products registered for sale in the United States. They do not show what the NHS, or any other buyer, purchases or uses.</li>
+        <li>Each count is a database record for one version or model. A product sold in several sizes can be counted several times.</li>
+        <li>Companies submit this data themselves. openFDA says it has not been validated and must not be used to make decisions about medical care.</li>
+        <li>“Not labelled single-use” means only that the maker did not declare the product single-use. It does not show that the product can be reused safely.</li>
+        <li>One device can belong to several device types, so figures for different types must not be added together.</li>
+        <li>Only products currently on the US market are counted.</li>
+      </ul>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Source: <a href="https://open.fda.gov/apis/device/udi/">openFDA device UDI data</a>, which publishes the FDA’s Global Unique Device Identification Database. Data as of: <span class="sample-tag">SAMPLE</span> date to follow.</p>
+      <p>Independent project. Not affiliated with the FDA. Not for medical decisions.</p>
+      <p><a class="standalone-link" href="https://github.com/habdelbary-code/OpenFDAMedicalDeviceMap">Source code on GitHub</a></p>
+    </div>
+  </footer>
 </body>
 </html>
