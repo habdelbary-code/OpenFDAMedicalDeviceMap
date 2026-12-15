@@ -8,7 +8,7 @@ import argparse
 
 import requests
 
-from device_map import settings
+from device_map import openfda, settings
 
 URL = "https://api.fda.gov/device/classification.json"
 FIELDS = ("product_code", "device_name", "regulation_number", "device_class")
@@ -22,22 +22,16 @@ def build_search(name: str | None = None, regulation: str | None = None) -> str:
     return f'{field}:"{value}"'
 
 
-def lookup(search: str) -> list[dict]:
+def lookup(search: str, s: requests.Session | None = None) -> list[dict]:
     """Return matching classification records, or an empty list when nothing matches."""
-    key = settings.openfda_api_key()
-    # A basic-auth header keeps the key out of every URL; without a key, lower limits apply.
-    auth = (key, "") if key else None
+    s = s or openfda.session(settings.openfda_api_key())  # works without a key, at lower limits
     try:
-        response = requests.get(
-            URL, params={"search": search, "limit": 1000}, auth=auth, timeout=30
-        )
-    except requests.RequestException as exc:
-        raise SystemExit(f"Could not reach openFDA ({type(exc).__name__}).") from None
-    body = response.json() if response.content else {}
-    if response.status_code == 404 and body.get("error", {}).get("code") == "NOT_FOUND":
+        response = openfda.get(s, URL, params={"search": search, "limit": 1000})
+    except openfda.OpenFDAError as exc:
+        raise SystemExit(f"Classification lookup failed: {exc}") from None
+    if response is None:
         return []
-    if response.status_code != 200:
-        raise SystemExit(f"openFDA classification lookup failed with HTTP {response.status_code}.")
+    body = response.json()
     total = body["meta"]["results"]["total"]
     if total > len(body["results"]):
         print(f"Warning: showing {len(body['results'])} of {total} matches. Narrow the search.")

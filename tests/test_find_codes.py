@@ -4,7 +4,11 @@ import pytest
 import requests
 import responses
 
-from device_map import find_codes
+from device_map import find_codes, openfda
+
+
+def fast_session():
+    return openfda.session(None, backoff=0)
 
 
 def test_build_search_by_name_and_regulation():
@@ -25,14 +29,14 @@ def test_no_match_returns_empty_list():
         status=404,
         json={"error": {"code": "NOT_FOUND", "message": "No matches found!"}},
     )
-    assert find_codes.lookup('device_name:"zzz"') == []
+    assert find_codes.lookup('device_name:"zzz"', fast_session()) == []
 
 
 @responses.activate
 def test_server_error_message_has_no_url():
     responses.get(find_codes.URL, status=500, json={"error": {"code": "SERVER_ERROR"}})
     with pytest.raises(SystemExit) as excinfo:
-        find_codes.lookup('device_name:"gown"')
+        find_codes.lookup('device_name:"gown"', fast_session())
     assert "HTTP 500" in str(excinfo.value)
     assert "api.fda.gov" not in str(excinfo.value)
 
@@ -41,5 +45,5 @@ def test_server_error_message_has_no_url():
 def test_network_error_message_has_no_url():
     responses.get(find_codes.URL, body=requests.ConnectionError("https://api.fda.gov/..."))
     with pytest.raises(SystemExit) as excinfo:
-        find_codes.lookup('device_name:"gown"')
+        find_codes.lookup('device_name:"gown"', fast_session())
     assert "api.fda.gov" not in str(excinfo.value)
