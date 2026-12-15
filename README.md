@@ -1,2 +1,7 @@
 # OpenFDAMedicalDeviceMap
-Web application for monitoring single-use medical devices in the US and their alternatives as per OpenFDA 
+
+Shows, for selected FDA product codes, how many medical device records on the US market are labelled single-use and how many are not, using openFDA UDI data.
+
+**Status:** in development.
+
+Licence: MIT. See [LICENSE](LICENSE).

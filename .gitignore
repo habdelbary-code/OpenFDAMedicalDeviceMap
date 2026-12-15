@@ -1,0 +1,23 @@
+# Secrets: the real settings file never leaves this machine.
+.env
+
+# Claude Code files belong to the workspace outside this repository.
+CLAUDE.md
+.claude/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Raw API downloads are large and rebuilt by the pipeline; data/processed/ is committed.
+data/raw/
+
+# Databases are rebuilt from data/processed/devices.csv.gz.
+*.db
+
+# Browser test output
+test-results/
+
+.DS_Store

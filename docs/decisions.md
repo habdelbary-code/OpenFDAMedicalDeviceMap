@@ -1,0 +1,13 @@
+# Decisions
+
+Read this before changing code. Do not reverse a decision without agreement; add a new row that replaces it instead.
+
+| ID | Decision | Reason |
+|---|---|---|
+| D1 | One FastAPI app serves both the API and the static front-end files. | Same origin, one deployment, no CORS. |
+| D2 | The front-end is plain HTML, CSS and JavaScript modules, with no framework and no build step. | Fewer dependencies, and every line can be read and explained. |
+| D3 | PostgreSQL runs locally through Docker Compose. The public deployment uses a read-only SQLite file built into the image. | The data does not change at runtime, so a hosted database would add cost and setup for no benefit. |
+| D4 | `data/processed/devices.csv.gz` is committed and is the only input to either database. Raw API responses are not committed. | Both databases are built from the same file, so they agree. Raw downloads are large and can be fetched again. |
+| D5 | A missing true/false value stays missing ("not stated"). It is never treated as false. | Treating a blank as false would overstate the products not labelled single-use. |
+| D6 | Headline figures cover records "In Commercial Distribution". Share = single-use / (single-use + not labelled single-use). "Not stated" is reported separately. | Discontinued products would inflate the figures, and blanks are not evidence either way. |
+| D7 | Product codes carry a family and a role (original or reprocessed). | Reprocessed devices have their own product codes, and one device type can span several codes. |

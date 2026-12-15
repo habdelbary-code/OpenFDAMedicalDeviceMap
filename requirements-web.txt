@@ -1,0 +1,5 @@
+# What the public web app needs. Installed versions, tested on Python 3.13.
+fastapi==0.168.1
+uvicorn==0.57.0
+sqlalchemy==2.1.10
+psycopg[binary]==3.3.10

@@ -1,0 +1,5 @@
+# The web app plus the data pipeline, which runs only on a developer's machine.
+-r requirements-web.txt
+requests==2.34.2
+pandas==3.1.2
+python-dotenv==1.2.4
