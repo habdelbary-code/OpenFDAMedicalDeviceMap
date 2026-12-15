@@ -1,0 +1,138 @@
+# FDA product codes studied by the app. Approved 2026-12-15 (playbook Step 4, decision gate 2).
+#
+# name, regulation_number and device_class are copied exactly from the openFDA device
+# classification API (python -m device_map.find_codes). regulation_number is empty for
+# unclassified codes. role is "original" or "reprocessed".
+#
+# One device can carry several codes, so figures must never be added across entries.
+
+# --- Gowns ---------------------------------------------------------------------------
+
+[[product_code]]
+code = "FYA"
+family = "Gowns"
+role = "original"
+name = "Gown, Surgical"
+regulation_number = "878.4040"
+device_class = "2"
+
+[[product_code]]
+code = "FYC"
+family = "Gowns"
+role = "original"
+name = "Gown, Isolation, Surgical"
+regulation_number = "878.4040"
+device_class = "2"
+
+# --- Drapes --------------------------------------------------------------------------
+
+[[product_code]]
+code = "KKX"
+family = "Drapes"
+role = "original"
+name = "Drape, Surgical, Antimicrobial"
+regulation_number = "878.4370"
+device_class = "2"
+
+# Exempt counterpart of KKX.
+[[product_code]]
+code = "PUI"
+family = "Drapes"
+role = "original"
+name = "Drape, Surgical, Exempt"
+regulation_number = "878.4370"
+device_class = "2"
+
+# --- Tourniquets ---------------------------------------------------------------------
+
+[[product_code]]
+code = "KCY"
+family = "Tourniquets"
+role = "original"
+name = "Tourniquet, Pneumatic"
+regulation_number = "878.5910"
+device_class = "1"
+
+[[product_code]]
+code = "QGX"
+family = "Tourniquets"
+role = "original"
+name = "General Use Pneumatic Tourniquet"
+regulation_number = "878.5910"
+device_class = "1"
+
+[[product_code]]
+code = "GAX"
+family = "Tourniquets"
+role = "original"
+name = "Tourniquet, Nonpneumatic"
+regulation_number = "878.5900"
+device_class = "1"
+
+# --- Suction tubing ------------------------------------------------------------------
+# No FDA code is named "suction tubing". These two were chosen because suction/irrigation
+# tubing is the largest GMDN term among their records (checked 2026-12-15). GAZ also holds
+# surgical smoke-evacuation tubes.
+
+[[product_code]]
+code = "BYY"
+family = "Suction tubing"
+role = "original"
+name = "Tube, Aspirating, Flexible, Connecting"
+regulation_number = "880.6740"
+device_class = "2"
+
+[[product_code]]
+code = "GAZ"
+family = "Suction tubing"
+role = "original"
+name = "Tubing, Noninvasive"
+regulation_number = "880.6740"
+device_class = "2"
+
+# --- Ultrasonic instruments ----------------------------------------------------------
+
+[[product_code]]
+code = "LFL"
+family = "Ultrasonic instruments"
+role = "original"
+name = "Instrument, Ultrasonic Surgical"
+regulation_number = ""
+device_class = "U"
+
+[[product_code]]
+code = "NLQ"
+family = "Ultrasonic instruments"
+role = "reprocessed"
+name = "Single-Use Reprocessed Ultrasonic Surgical Instruments"
+regulation_number = ""
+device_class = "U"
+
+# --- Laparoscopic instruments --------------------------------------------------------
+# GCJ is mixed: graspers are its largest group, but it also holds laparoscopes, electrodes,
+# cannulas and kits. NLM is mostly cannulas and trocar blades, so it is not a like-for-like
+# counterpart of GCJ. OCZ adds graspers and scissors directly, with some flexible GI tools.
+
+[[product_code]]
+code = "GCJ"
+family = "Laparoscopic instruments"
+role = "original"
+name = "Laparoscope, General & Plastic Surgery"
+regulation_number = "876.1500"
+device_class = "2"
+
+[[product_code]]
+code = "NLM"
+family = "Laparoscopic instruments"
+role = "reprocessed"
+name = "Laparoscope, General & Plastic Surgery, Reprocessed"
+regulation_number = "876.1500"
+device_class = "2"
+
+[[product_code]]
+code = "OCZ"
+family = "Laparoscopic instruments"
+role = "original"
+name = "Endoscopic Grasping/Cutting Instrument, Non-Powered"
+regulation_number = "876.1500"
+device_class = "2"
