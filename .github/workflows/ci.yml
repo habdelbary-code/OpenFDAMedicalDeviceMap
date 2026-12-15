@@ -16,6 +16,22 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
+    # The app uses SQLite in public and PostgreSQL locally, so queries are tested on both.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          # Throwaway password for a container that exists only for this CI job; not a secret.
+          POSTGRES_PASSWORD: postgres
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+    env:
+      TEST_POSTGRES_URL: postgresql+psycopg://postgres:postgres@localhost:5432/postgres
     steps:
       - uses: actions/checkout@v7
         with:
