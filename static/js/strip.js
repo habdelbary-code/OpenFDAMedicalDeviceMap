@@ -1,8 +1,9 @@
-// Draws the strip of 100 cells. Two layouts are built; CSS shows one per screen width.
+// The 100-cell strip: filled cells are single-use, outlined cells are not labelled
+// single-use. Two layouts are built; CSS shows one per available width.
 
-import { cellsFor } from "./format.js";
+import { stripCells, stripLabel } from "./format.js";
+import { svg } from "./dom.js";
 
-const SVG = "http://www.w3.org/2000/svg";
 const CELL = 10;
 const GAP = 2;
 const STROKE = 1.5; // outline of "not labelled" cells, kept inside the cell
@@ -15,45 +16,55 @@ const LAYOUTS = [
 function drawLayout({ name, columns, rows }, filled, label) {
   const width = columns * (CELL + GAP) - GAP;
   const height = rows * (CELL + GAP) - GAP;
-  const svg = document.createElementNS(SVG, "svg");
-  svg.setAttribute("class", `strip strip--${name}`);
-  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-  svg.setAttribute("width", String(width));
-  svg.setAttribute("height", String(height));
-  svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", label);
-  svg.setAttribute("focusable", "false");
-
+  const root = svg("svg", {
+    class: `strip strip--${name}`,
+    viewBox: `0 0 ${width} ${height}`,
+    width,
+    height,
+    role: "img",
+    "aria-label": label,
+    focusable: "false",
+  });
   // Fill down each column, then across, so the filled part reads like a bar.
   for (let i = 0; i < 100; i += 1) {
     const x = Math.floor(i / rows) * (CELL + GAP);
     const y = (i % rows) * (CELL + GAP);
-    const rect = document.createElementNS(SVG, "rect");
-    if (i < filled) {
-      rect.setAttribute("class", "cell cell--single");
-      rect.setAttribute("x", String(x));
-      rect.setAttribute("y", String(y));
-      rect.setAttribute("width", String(CELL));
-      rect.setAttribute("height", String(CELL));
-    } else {
-      rect.setAttribute("class", "cell cell--other");
-      rect.setAttribute("x", String(x + STROKE / 2));
-      rect.setAttribute("y", String(y + STROKE / 2));
-      rect.setAttribute("width", String(CELL - STROKE));
-      rect.setAttribute("height", String(CELL - STROKE));
-    }
-    svg.append(rect);
+    const single = i < filled;
+    const inset = single ? 0 : STROKE / 2;
+    root.append(
+      svg("rect", {
+        class: single ? "cell cell--single" : "cell cell--other",
+        x: x + inset,
+        y: y + inset,
+        width: CELL - 2 * inset,
+        height: CELL - 2 * inset,
+      }),
+    );
   }
-  return svg;
+  return root;
 }
 
-/** Replace the contents of `container` with strips for a share between 0 and 1. */
-export function renderStrip(container, share) {
-  const filled = cellsFor(share);
+/** Replace the contents of `container` with strips for these two counts. */
+export function renderStrip(container, singleUse, notLabelled) {
   container.replaceChildren();
-  if (filled === null) return;
-  const label = `${filled} of 100 cells marked single-use`;
-  for (const layout of LAYOUTS) {
-    container.append(drawLayout(layout, filled, label));
-  }
+  if (singleUse + notLabelled === 0) return;
+  const [filled] = stripCells(singleUse, notLabelled);
+  const label = stripLabel(singleUse, notLabelled);
+  for (const layout of LAYOUTS) container.append(drawLayout(layout, filled, label));
+}
+
+/** A small legend swatch matching the strip's cells. */
+export function swatch(kind) {
+  const inset = kind === "other" ? STROKE / 2 : 0;
+  return svg(
+    "svg",
+    { class: "swatch", viewBox: "0 0 12 12", width: 12, height: 12, "aria-hidden": "true", focusable: "false" },
+    svg("rect", {
+      class: `cell cell--${kind}`,
+      x: inset,
+      y: inset,
+      width: 12 - 2 * inset,
+      height: 12 - 2 * inset,
+    }),
+  );
 }

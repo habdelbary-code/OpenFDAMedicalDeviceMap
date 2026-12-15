@@ -9,7 +9,8 @@ by `python -m device_map.load`.
 import logging
 from collections.abc import Iterator
 from contextlib import asynccontextmanager
-from typing import Annotated
+from datetime import date
+from typing import Annotated, Literal
 
 import sqlalchemy as sa
 from fastapi import Depends, FastAPI, HTTPException, Path, Query, Request
@@ -81,6 +82,43 @@ class ExampleList(BaseModel):
     label: str
     total_groups: int
     items: list[ExampleProduct]
+
+
+class CompanyCounts(BaseModel):
+    company_name: str | None
+    records: int
+    single_use: int
+    not_labelled: int
+    not_stated: int
+
+
+class CompanyList(BaseModel):
+    code: str
+    data_as_of: str | None
+    total_companies: int
+    items: list[CompanyCounts]
+
+
+class DeviceRecord(BaseModel):
+    di: str
+    brand_name: str | None
+    company_name: str | None
+    version_or_model_number: str | None
+    is_single_use: bool | None  # null means not stated, never false (D5)
+    is_sterile: bool | None
+    is_sterilization_prior_use: bool | None
+    is_kit: bool
+    publish_date: date | None
+    accessgudid_url: str
+
+
+class RecordList(BaseModel):
+    code: str
+    data_as_of: str | None
+    total: int  # records matching the filter
+    page: int
+    per_page: int
+    items: list[DeviceRecord]
 
 
 def to_model(row: queries.CodeSummary) -> CodeSummary:
@@ -183,6 +221,61 @@ def create_app(engine: Engine | None = None) -> FastAPI:
                     accessgudid_url=ACCESSGUDID.format(di=i.example_di),
                 )
                 for i in items
+            ],
+        )
+
+    @app.get("/api/product-codes/{code}/companies", response_model=CompanyList)
+    def get_companies(
+        code: Code, conn: Conn, limit: Annotated[int, Query(ge=1, le=100)] = 10
+    ) -> CompanyList:
+        """Companies with the most records on the market for this code."""
+        find(conn, code)
+        items, total = queries.companies(conn, code, limit=limit)
+        return CompanyList(
+            code=code,
+            data_as_of=queries.last_updated(conn),
+            total_companies=total,
+            items=[CompanyCounts(**vars(i)) for i in items],
+        )
+
+    @app.get("/api/product-codes/{code}/records", response_model=RecordList)
+    def get_records(
+        code: Code,
+        conn: Conn,
+        q: Annotated[
+            str | None, Query(max_length=100, description="Brand, company, model or DI")
+        ] = None,
+        label: Literal["single_use", "not_labelled", "not_stated"] | None = None,
+        kit: bool | None = None,
+        company: Annotated[str | None, Query(max_length=300)] = None,
+        published_from: date | None = None,
+        published_to: date | None = None,
+        sort: Literal["brand", "company", "model", "published"] = "brand",
+        order: Literal["asc", "desc"] = "asc",
+        page: Annotated[int, Query(ge=1, le=10_000)] = 1,
+        per_page: Annotated[int, Query(ge=1, le=100)] = 25,
+    ) -> RecordList:
+        """Records on the market for this code, filtered, sorted and one page at a time."""
+        find(conn, code)
+        where = queries.RecordFilter(
+            text=(q or "").strip() or None,
+            label=label,
+            kit=kit,
+            company=company,
+            published_from=published_from,
+            published_to=published_to,
+        )
+        items, total = queries.records(
+            conn, code, where, sort=sort, descending=order == "desc", page=page, per_page=per_page
+        )
+        return RecordList(
+            code=code,
+            data_as_of=queries.last_updated(conn),
+            total=total,
+            page=page,
+            per_page=per_page,
+            items=[
+                DeviceRecord(**vars(i), accessgudid_url=ACCESSGUDID.format(di=i.di)) for i in items
             ],
         )
 
