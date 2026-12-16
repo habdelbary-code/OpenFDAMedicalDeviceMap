@@ -145,3 +145,17 @@ test("rangeText and pageCount", () => {
   assert.equal(pageCount(0, 25), 1);
   assert.equal(pageCount(26, 25), 2);
 });
+
+test("highlights skip small groups and break ties by code", async () => {
+  const { highlights } = await import("../../static/js/format.js");
+  const c = (code, single_use, not_labelled, total = single_use + not_labelled) => ({
+    code, single_use, not_labelled, total,
+    single_use_share: single_use + not_labelled ? single_use / (single_use + not_labelled) : null,
+  });
+  const codes = [c("BBB", 50, 50), c("AAA", 90, 10), c("TINY", 5, 0), c("ZZZ", 10, 90, 500), c("NIL", 0, 0), c("AAB", 90, 10)];
+  const h = highlights(codes);
+  assert.equal(h.highest.code, "AAA"); // TINY (100%) is a small group; AAA beats AAB on the tie
+  assert.equal(h.lowest.code, "ZZZ");
+  assert.equal(h.largest.code, "ZZZ");
+  assert.deepEqual(highlights([]), { highest: null, lowest: null, largest: null });
+});

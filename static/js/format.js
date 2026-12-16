@@ -221,3 +221,19 @@ export function stripLabel(singleUse, notLabelled) {
   const [filled] = stripCells(singleUse, notLabelled);
   return `About ${filled} in every 100 products declared single-use`;
 }
+
+/**
+ * Three facts for the landing page, worked out from the data: the highest and lowest
+ * single-use share and the most records. Small groups are left out of the share facts,
+ * because a handful of records can give an extreme share. Ties go to the earlier code.
+ */
+export function highlights(codes) {
+  const byCode = [...codes].sort((a, b) => a.code.localeCompare(b.code));
+  const rated = byCode.filter((c) => c.single_use_share !== null && !isSmallGroup(c));
+  const pick = (list, better) => list.reduce((best, c) => (best === null || better(c, best) ? c : best), null);
+  return {
+    highest: pick(rated, (c, best) => c.single_use_share > best.single_use_share),
+    lowest: pick(rated, (c, best) => c.single_use_share < best.single_use_share),
+    largest: pick(byCode, (c, best) => c.total > best.total),
+  };
+}

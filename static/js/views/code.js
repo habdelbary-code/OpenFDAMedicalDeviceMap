@@ -2,6 +2,7 @@
 // family's other codes, brands not labelled single-use, companies and the records.
 
 import { getExamples } from "../api.js";
+import { drawing } from "../art.js";
 import { createCompanies } from "../companies.js";
 import { announce, el, errorBox, icon, ICONS } from "../dom.js";
 import { formatCount, formatShare, isSmallGroup, plural, roleWord, SMALL_GROUP } from "../format.js";
@@ -232,6 +233,7 @@ export function renderCode(view, ctx, route) {
     el(
       "header",
       { class: "page-head page-head--code" },
+      drawing(c.family, 88, "art--head"),
       el(
         "div",
         { class: "page-head__title" },

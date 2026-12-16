@@ -43,10 +43,10 @@ def test_keyboard_opens_a_device_type(page: Page, problems):
     expect(page.locator(".row")).to_have_count(3)
     for _ in range(40):
         page.keyboard.press("Tab")
-        if page.evaluate("document.activeElement.matches('.row__link[href=\"#AAA\"]')"):
+        if page.evaluate("document.activeElement.matches('.srow[href=\"#AAA\"]')"):
             break
     else:
-        pytest.fail("Tab never reached the AAA row")
+        pytest.fail("Tab never reached the AAA chart row")
     page.keyboard.press("Enter")
     expect(page).to_have_url(re.compile("#AAA$"))
     expect(page.locator("h1")).to_be_focused()
@@ -178,4 +178,58 @@ def test_no_security_policy_violations(page: Page, problems):
     for path in ["/", "/#AAA", "/#method"]:
         page.goto(path)
         page.wait_for_load_state("networkidle")
+    assert problems == []
+
+
+def test_comparison_chart_follows_filters_and_opens_codes(page: Page, problems):
+    page.goto("/")
+    # CCC has no products: it keeps its row, with no bar and no share.
+    expect(page.locator(".srow__code")).to_have_text(["AAA", "BBB", "CCC"])
+    aaa = page.locator(".srow", has_text="AAA")
+    expect(aaa.locator(".srow__pct")).to_have_text("40%")
+    expect(page.locator(".srow", has_text="CCC").locator(".srow__pct")).to_have_text("–")
+    aaa.hover()
+    expect(page.locator(".compare__readout")).to_contain_text("40% single-use, 6 records")
+    page.get_by_role("button", name="Reprocessed").click()
+    expect(page.locator(".srow__code")).to_have_text(["BBB"])
+    page.locator(".srow", has_text="BBB").click()
+    expect(page.locator("h1")).to_contain_text("BBB")
+    assert problems == []
+
+
+def test_families_without_a_drawing_show_no_broken_image(page: Page, problems):
+    page.goto("/")
+    expect(page.locator(".row")).to_have_count(3)
+    broken = page.evaluate(
+        "[...document.images].filter(i => i.complete && i.naturalWidth === 0).length"
+    )
+    assert broken == 0
+    assert problems == []
+
+
+def test_landing_keeps_details_folded_until_asked(page: Page, problems):
+    page.goto("/")
+    toggle = page.get_by_role("button", name=re.compile("^Every device type"))
+    expect(toggle).to_have_attribute("aria-expanded", "false")
+    expect(page.locator("#details-list")).to_be_hidden()
+    toggle.click()
+    expect(page.locator("#details-list")).to_be_visible()
+    expect(page.locator(".row__code")).to_have_text(["AAA", "BBB", "CCC"])
+    page.locator(".row__link[href='#AAA']").click()
+    expect(page.locator("h1")).to_contain_text("AAA")
+    page.go_back()
+    expect(page.locator("#details-list")).to_be_visible()  # remembered while browsing
+    assert problems == []
+
+
+def test_highlights_come_from_the_data(page: Page, problems):
+    # SYNTHETIC data: every code has fewer than 30 records with a stated label, so all are
+    # small groups. Highest and lowest share are then left out rather than shown from a
+    # handful of records; only "Most records" remains.
+    page.goto("/")
+    facts = page.locator(".fact")
+    expect(facts).to_have_count(1)
+    expect(facts.first).to_contain_text("Most records")
+    expect(facts.first).to_contain_text("AAA")
+    expect(facts.first).to_contain_text("40% single-use")
     assert problems == []

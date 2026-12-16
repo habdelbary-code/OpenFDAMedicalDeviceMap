@@ -1,11 +1,15 @@
 // Overview: every device type with its strip, which visitors can filter and sort.
 
+import { drawing } from "../art.js";
+import { renderCompare } from "../compare.js";
 import { announce, el, icon, ICONS } from "../dom.js";
 import {
   filterCodes,
+  formatCount,
   formatDate,
   formatShare,
   groupByFamily,
+  highlights,
   isSmallGroup,
   plural,
   roleWord,
@@ -15,9 +19,9 @@ import {
 import { renderStrip, swatch } from "../strip.js";
 
 const SORTS = [
-  ["family", "Grouped by family"],
-  ["share-desc", "Single-use share, highest first"],
-  ["share-asc", "Single-use share, lowest first"],
+  ["family", "By family"],
+  ["share-desc", "Highest share first"],
+  ["share-asc", "Lowest share first"],
   ["records", "Most records first"],
 ];
 const ROLES = [
@@ -79,54 +83,12 @@ function row(c, { showFamily }) {
 export function renderOverview(view, ctx) {
   const settings = ctx.overview;
   const codes = ctx.data.product_codes;
-  const families = new Set(codes.map((c) => c.family)).size;
+  const families = groupByFamily(codes).map((g) => g.family);
+  const asOf = ctx.data.data_as_of ? formatDate(ctx.data.data_as_of) : "an unknown date";
 
-  const list = el("div", { class: "rows-holder" });
-  const count = el("p", { class: "toolbar__count", id: "overview-count" });
-
-  function draw() {
-    const shown = sortCodes(filterCodes(codes, settings.text, settings.role), settings.sort);
-    count.textContent = `Showing ${shown.length} of ${plural(codes.length, "device type")}`;
-    if (shown.length === 0) {
-      list.replaceChildren(
-        el(
-          "div",
-          { class: "empty" },
-          el("p", { text: "No device type matches these filters." }),
-          el("button", { class: "button button--secondary", type: "button", text: "Clear filters", on: { click: clear } }),
-        ),
-      );
-      return;
-    }
-    if (settings.sort === "family") {
-      list.replaceChildren(
-        ...groupByFamily(shown).map(({ family, codes: members }) =>
-          el(
-            "section",
-            { class: "family", "aria-label": family },
-            el("h2", { class: "family__name", text: family }),
-            el("ul", { class: "rows" }, members.map((c) => row(c, { showFamily: false }))),
-          ),
-        ),
-      );
-    } else {
-      list.replaceChildren(el("ul", { class: "rows rows--flat" }, shown.map((c) => row(c, { showFamily: true }))));
-    }
-  }
-
-  const search = el("input", {
-    class: "input",
-    type: "search",
-    id: "overview-search",
-    autocomplete: "off",
-    value: settings.text,
-    "aria-describedby": "overview-count",
-  });
-  search.addEventListener("input", () => {
-    settings.text = search.value;
-    draw();
-    announce(count.textContent);
-  });
+  // --- Chart with its two controls ---------------------------------------------------
+  const compareBody = el("div", { class: "compare__body" });
+  const count = el("p", { class: "visually-hidden", id: "overview-count" });
 
   const roleButtons = ROLES.map(([value, text]) =>
     el("button", {
@@ -145,7 +107,6 @@ export function renderOverview(view, ctx) {
       },
     }),
   );
-
   const sort = el(
     "select",
     { class: "select", id: "overview-sort" },
@@ -157,49 +118,131 @@ export function renderOverview(view, ctx) {
     announce(`Sorted: ${sort.selectedOptions[0].textContent}.`);
   });
 
-  function clear() {
-    settings.text = "";
-    settings.role = "all";
-    search.value = "";
-    roleButtons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === 0)));
-    draw();
-    announce(count.textContent);
-    search.focus();
+  const compare = el(
+    "section",
+    { class: "panel compare", "aria-labelledby": "compare-heading" },
+    el(
+      "div",
+      { class: "compare__head" },
+      el(
+        "div",
+        { class: "panel__head" },
+        el("h2", { class: "panel__title", id: "compare-heading", text: "Single-use share by device type" }),
+        el(
+          "ul",
+          { class: "legend", "aria-label": "Key" },
+          el("li", {}, el("span", { class: "key key--single", "aria-hidden": "true" }), "Declared single-use"),
+          el("li", {}, el("span", { class: "key key--other", "aria-hidden": "true" }), "Not labelled single-use"),
+        ),
+      ),
+      el(
+        "div",
+        { class: "toolbar toolbar--compact", role: "group", "aria-label": "Order and filter the chart" },
+        el(
+          "div",
+          { class: "field" },
+          el("span", { class: "field__label", id: "role-label", text: "Show" }),
+          el("div", { class: "segmented", role: "group", "aria-labelledby": "role-label" }, roleButtons),
+        ),
+        el("div", { class: "field" }, el("label", { class: "field__label", for: "overview-sort", text: "Order" }), sort),
+      ),
+    ),
+    count,
+    compareBody,
+    el("p", { class: "panel__note", text: "Figures for different device types must not be added together: one device can belong to several." }),
+  );
+
+  // --- Detailed rows, folded away until asked for ---------------------------------------
+  const list = el("div", { class: "rows-holder", id: "details-list", hidden: !settings.detailsOpen });
+  const detailsToggle = el(
+    "button",
+    { class: "disclosure", type: "button", "aria-expanded": String(Boolean(settings.detailsOpen)), "aria-controls": "details-list" },
+    icon(ICONS.chevron, "disclosure__icon"),
+    el("span", { text: "Every device type with its 100-cell strip, record and company counts" }),
+  );
+  detailsToggle.addEventListener("click", () => {
+    settings.detailsOpen = !settings.detailsOpen;
+    detailsToggle.setAttribute("aria-expanded", String(settings.detailsOpen));
+    list.hidden = !settings.detailsOpen;
+  });
+
+  function draw() {
+    const shown = sortCodes(filterCodes(codes, "", settings.role), settings.sort);
+    count.textContent = `Showing ${shown.length} of ${plural(codes.length, "device type")}`;
+    if (shown.length === 0) {
+      compareBody.replaceChildren(el("p", { class: "empty", text: "No device type matches this filter." }));
+      list.replaceChildren();
+      return;
+    }
+    renderCompare(compareBody, shown, settings.sort === "family");
+    if (settings.sort === "family") {
+      list.replaceChildren(
+        legend(),
+        ...groupByFamily(shown).map(({ family, codes: members }) =>
+          el(
+            "section",
+            { class: "family", "aria-label": family },
+            el("h3", { class: "family__name" }, drawing(family, 40, "art--small"), el("span", { text: family })),
+            el("ul", { class: "rows" }, members.map((c) => row(c, { showFamily: false }))),
+          ),
+        ),
+      );
+    } else {
+      list.replaceChildren(legend(), el("ul", { class: "rows rows--flat" }, shown.map((c) => row(c, { showFamily: true }))));
+    }
   }
 
-  const asOf = ctx.data.data_as_of ? formatDate(ctx.data.data_as_of) : "an unknown date";
-
+  // --- Page ----------------------------------------------------------------------------
   view.replaceChildren(
     el(
       "header",
-      { class: "page-head" },
-      el("h1", { tabindex: "-1", text: "Which medical devices are made to be used once?" }),
-      el(
-        "p",
-        { class: "lede" },
-        "For each FDA device type, the share of records on the US market that their makers declare single-use. Open a device type to see its companies, brands and individual records.",
-      ),
-      el("p", { class: "page-head__meta", text: `${plural(codes.length, "device type")} in ${plural(families, "family", "families")}. openFDA release of ${asOf}. Figures for different device types must not be added together: one device can belong to several.` }),
-    ),
-    el(
-      "div",
-      { class: "toolbar", role: "group", "aria-label": "Filter and sort device types" },
+      { class: "hero" },
       el(
         "div",
-        { class: "field field--grow" },
-        el("label", { class: "field__label", for: "overview-search", text: "Find a device type" }),
-        el("div", { class: "input-icon" }, icon(ICONS.search), search),
+        { class: "hero__text" },
+        el("h1", { tabindex: "-1", text: "Which medical devices are made to be used once?" }),
+        el("p", { class: "hero__lede", text: "How many products on the US market their makers declare single-use, for each FDA device type." }),
+        el("p", { class: "hero__meta", text: `${plural(codes.length, "device type")} in ${plural(families.length, "family", "families")}. openFDA data of ${asOf}.` }),
       ),
       el(
-        "div",
-        { class: "field" },
-        el("span", { class: "field__label", id: "role-label", text: "Role" }),
-        el("div", { class: "segmented", role: "group", "aria-labelledby": "role-label" }, roleButtons),
+        "ul",
+        { class: "hero__art", "aria-hidden": "true" },
+        families.map((f) => {
+          const art = drawing(f, 72, "art--hero");
+          return art ? el("li", {}, art) : null;
+        }),
       ),
-      el("div", { class: "field" }, el("label", { class: "field__label", for: "overview-sort", text: "Order" }), sort),
     ),
-    el("div", { class: "results-bar" }, count, legend()),
-    list,
+    highlightCards(codes),
+    compare,
+    el("section", { class: "details", "aria-label": "Device types in detail" }, el("h2", { class: "details__title" }, detailsToggle), list),
   );
   draw();
+}
+
+/** Three linked facts, each worked out from the data (see highlights in format.js). */
+function highlightCards(codes) {
+  const { highest, lowest, largest } = highlights(codes);
+  const card = (c, title, value, note, tone) =>
+    c
+      ? el(
+          "li",
+          {},
+          el(
+            "a",
+            { class: `fact fact--${tone}`, href: `#${c.code}` },
+            el("span", { class: "fact__title", text: title }),
+            el("span", { class: "fact__value", text: value }),
+            el("span", { class: "fact__note" }, el("strong", { text: c.code }), ` ${c.name}`),
+            el("span", { class: "fact__more", text: note }),
+          ),
+        )
+      : null;
+  return el(
+    "ul",
+    { class: "facts-row", "aria-label": "Highlights" },
+    card(highest, "Highest single-use share", highest && formatShare(highest.single_use_share), `${plural(highest?.total ?? 0, "record")}`, "single"),
+    card(lowest, "Lowest single-use share", lowest && formatShare(lowest.single_use_share), `${plural(lowest?.total ?? 0, "record")}`, "other"),
+    card(largest, "Most records", largest && formatCount(largest.total), `${largest ? formatShare(largest.single_use_share) : ""} single-use`, "neutral"),
+  );
 }
