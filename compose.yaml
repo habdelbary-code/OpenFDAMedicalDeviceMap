@@ -1,0 +1,49 @@
+# Local development: PostgreSQL, a one-off load, then the web app on http://127.0.0.1:8080.
+#   docker compose up --build
+# The default password below is for this machine's throwaway database only. Never use it,
+# or this file, for anything reachable from outside.
+
+x-app: &app
+  build: .
+  image: single-use-device-map:local
+  environment:
+    DATABASE_URL: postgresql+psycopg://device_map:${POSTGRES_PASSWORD:-local-only}@db:5432/device_map
+
+services:
+  db:
+    image: postgres:17.12-trixie
+    environment:
+      POSTGRES_USER: device_map
+      POSTGRES_DB: device_map
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-only}
+      # Sort text byte by byte, as SQLite does, so both databases list names in the same
+      # order. Applied only when the volume is first created.
+      POSTGRES_INITDB_ARGS: "--locale=C --encoding=UTF8"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U device_map -d device_map"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    # No ports: only the other services can reach the database.
+
+  # Loads data/processed/devices.csv.gz into PostgreSQL once, then exits.
+  load:
+    <<: *app
+    command: ["python", "-m", "device_map.load"]
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    <<: *app
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      load:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:

@@ -23,6 +23,8 @@ jobs:
         env:
           # Throwaway password for a container that exists only for this CI job; not a secret.
           POSTGRES_PASSWORD: postgres
+          # Byte-by-byte text order, as in SQLite and compose.yaml.
+          POSTGRES_INITDB_ARGS: "--locale=C --encoding=UTF8"
         options: >-
           --health-cmd pg_isready
           --health-interval 10s
@@ -92,3 +94,47 @@ jobs:
 
       - name: Browser tests
         run: pytest -m e2e --browser chromium
+
+  # The image that is deployed, run exactly as Cloud Run will: no settings except PORT.
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build the image
+        run: docker build --tag single-use-device-map:ci .
+
+      - name: Check the image runs as non-root and holds no secrets, raw data or tests
+        run: |
+          test "$(docker run --rm single-use-device-map:ci id -u)" != "0"
+          docker run --rm single-use-device-map:ci sh -c \
+            'for p in /app/.env /app/data/raw /app/tests /app/.git; do test ! -e "$p" || { echo "found $p"; exit 1; }; done'
+
+      - name: Serve with SQLite and PORT=9090 only
+        run: |
+          docker run --detach --name app --env PORT=9090 --publish 127.0.0.1:9090:9090 single-use-device-map:ci
+          for path in /health /api/product-codes /; do
+            curl --fail --silent --show-error --retry 30 --retry-delay 1 --retry-all-errors \
+              --output /dev/null "http://127.0.0.1:9090$path"
+          done
+          curl --fail --silent http://127.0.0.1:9090/api/product-codes > sqlite.json
+
+      - name: Serve with Docker Compose and PostgreSQL
+        run: |
+          docker compose up --build --detach
+          for path in /health /api/product-codes /; do
+            curl --fail --silent --show-error --retry 60 --retry-delay 2 --retry-all-errors \
+              --output /dev/null "http://127.0.0.1:8080$path"
+          done
+          curl --fail --silent http://127.0.0.1:8080/api/product-codes > postgres.json
+
+      - name: Both databases give the same figures
+        run: diff <(jq --sort-keys . sqlite.json) <(jq --sort-keys . postgres.json)
+
+      - name: Show container logs
+        if: failure()
+        run: |
+          docker logs app || true
+          docker compose logs || true

@@ -1,0 +1,17 @@
+# Only what the Dockerfile copies is needed. Secrets, raw downloads, databases and tests
+# must never reach the build context.
+.git
+.github
+.env
+.env.*
+.venv
+data/raw
+*.db
+**/*.db
+tests
+docs
+**/__pycache__
+.pytest_cache
+.ruff_cache
+test-results
+.DS_Store

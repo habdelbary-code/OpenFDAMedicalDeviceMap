@@ -6,6 +6,7 @@ Code CCC: no devices at all.
 """
 
 import pytest
+import sqlalchemy as sa
 
 from device_map import queries
 from tests.synthetic import load_synthetic
@@ -78,3 +79,14 @@ def test_leading_zeros_survive(conn):
 
 def test_last_updated(conn):
     assert queries.last_updated(conn) == "2000-01-01"
+
+
+def test_text_sorts_byte_by_byte(engine):
+    """Both databases must order names alike, or a shortened list differs between them.
+    PostgreSQL does this only when created with --locale=C (compose.yaml, ci.yml)."""
+    values = ["a", "T-180 S", "B", "T-180  S", "É"]
+    union = " UNION ALL ".join(f"SELECT :v{i} AS x" for i in range(len(values)))
+    sql = sa.text(f"SELECT x FROM ({union}) AS t ORDER BY x")  # noqa: S608 - fixed text
+    with engine.connect() as conn:
+        rows = conn.execute(sql, {f"v{i}": v for i, v in enumerate(values)}).scalars().all()
+    assert rows == sorted(values, key=lambda v: v.encode())

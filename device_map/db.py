@@ -64,7 +64,14 @@ def make_engine(url: str | None = None) -> Engine:
     """Create an engine for DATABASE_URL (default: SQLite at data/devices.db)."""
     url = url or settings.database_url()
     parsed = sa.engine.make_url(url)
-    if parsed.get_backend_name() == "sqlite" and parsed.database not in (None, "", ":memory:"):
+    # A "file:" URI (uri=true) names an existing file, opened read-only in the public image;
+    # only a plain path may need its folder created.
+    plain_path = parsed.query.get("uri") != "true"
+    if (
+        parsed.get_backend_name() == "sqlite"
+        and plain_path
+        and parsed.database not in (None, "", ":memory:")
+    ):
         Path(parsed.database).parent.mkdir(parents=True, exist_ok=True)
     engine = sa.create_engine(url)
     if parsed.get_backend_name() == "sqlite":

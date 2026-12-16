@@ -67,6 +67,34 @@ Both are built from one committed data file. Neither calls openFDA when someone 
 5. One device can carry several product codes, so figures for different codes must not be added together.
 6. This project is independent of the FDA and is not endorsed by it.
 
+## Run it
+
+With Docker, from a fresh clone (no API key or settings file needed):
+
+```bash
+docker compose up --build
+```
+
+This starts PostgreSQL, loads `data/processed/devices.csv.gz` into it once, then serves the page at <http://127.0.0.1:8080> and the API documentation at <http://127.0.0.1:8080/docs>. Stop it with `docker compose down`; the database volume is kept.
+
+The same image runs on its own with a read-only SQLite database built in, which is how it is deployed:
+
+```bash
+docker build -t single-use-device-map .
+docker run --rm -p 127.0.0.1:8080:8080 single-use-device-map
+```
+
+Without Docker, on Python 3.13:
+
+```bash
+python -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python -m device_map.load        # builds data/devices.db
+.venv/bin/uvicorn device_map.api:app       # http://127.0.0.1:8000
+```
+
+Tests: `.venv/bin/pytest`, `node --test tests/js/*.test.mjs`, and the browser tests with `.venv/bin/playwright install chromium` then `.venv/bin/pytest -m e2e`.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
