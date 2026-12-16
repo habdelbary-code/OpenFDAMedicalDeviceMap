@@ -17,6 +17,9 @@ data/raw/
 # Databases are rebuilt from data/processed/devices.csv.gz.
 *.db
 
+# Personal learning notes, kept out of the public repository.
+docs/handbook.md
+
 # Browser test output
 test-results/
 
