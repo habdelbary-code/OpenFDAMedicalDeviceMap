@@ -201,7 +201,7 @@ export function renderOverview(view, ctx) {
         "div",
         { class: "hero__text" },
         el("h1", { tabindex: "-1", text: "Which medical devices are made to be used once?" }),
-        el("p", { class: "hero__lede", text: "How many products on the US market their makers declare single-use, for each FDA device type." }),
+        el("p", { class: "hero__lede", text: "For each FDA device type, how many records on the US market their makers declare single-use. A record is one version or model of a product." }),
         el("p", { class: "hero__meta", text: `${plural(codes.length, "device type")} in ${plural(families.length, "family", "families")}. openFDA data of ${asOf}.` }),
       ),
       el(

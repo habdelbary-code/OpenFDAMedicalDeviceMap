@@ -33,6 +33,16 @@ CSP = (
     "img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; "
     "frame-ancestors 'none'"
 )
+# Sent on every response. Browsers ignore HSTS over plain HTTP, so local runs are unaffected;
+# on Cloud Run it stops a later visit being downgraded to HTTP. The page uses no camera,
+# microphone, location or payment features, so it asks the browser to refuse them.
+SECURITY_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+    "Cross-Origin-Opener-Policy": "same-origin",
+}
 # FastAPI's documentation pages load their scripts and styles from a CDN.
 NO_CSP_PATHS = ("/docs", "/redoc", "/openapi.json")
 
@@ -155,8 +165,7 @@ def create_app(engine: Engine | None = None) -> FastAPI:
     async def headers(request: Request, call_next):
         response = await call_next(request)
         path = request.url.path
-        response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        response.headers.update(SECURITY_HEADERS)
         if not path.startswith(NO_CSP_PATHS):
             response.headers["Content-Security-Policy"] = CSP
         if path.startswith("/api/") and response.status_code == 200:

@@ -11,14 +11,13 @@ import csv
 import gzip
 import io
 import json
-import os
-import tempfile
 from collections.abc import Iterable
 from pathlib import Path
 
 import pandas as pd
 
 from device_map import config, settings
+from device_map.files import write_atomic
 
 COUNTS = settings.PROCESSED_DIR / "api_counts.csv"
 DEVICES = settings.PROCESSED_DIR / "devices.csv.gz"
@@ -194,18 +193,6 @@ def to_csv_gz(frame: pd.DataFrame) -> bytes:
     with gzip.GzipFile(filename="", mode="wb", fileobj=buffer, mtime=0) as handle:
         handle.write(text.encode("utf-8"))
     return buffer.getvalue()
-
-
-def write_atomic(path: Path, data: bytes) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
-    try:
-        with os.fdopen(fd, "wb") as handle:
-            handle.write(data)
-        os.replace(tmp, path)
-    except BaseException:
-        Path(tmp).unlink(missing_ok=True)
-        raise
 
 
 def share(counts: dict[str, int]) -> float | None:

@@ -20,6 +20,7 @@ import {
   rangeText,
   recordsQuery,
   sortCodes,
+  stripLabel,
   stripCells,
   toCells,
   yesNo,
@@ -158,4 +159,9 @@ test("highlights skip small groups and break ties by code", async () => {
   assert.equal(h.lowest.code, "ZZZ");
   assert.equal(h.largest.code, "ZZZ");
   assert.deepEqual(highlights([]), { highest: null, lowest: null, largest: null });
+});
+
+test("strip label counts records, not products, because a share is over records", () => {
+  assert.equal(stripLabel(40, 60), "About 40 in every 100 records declared single-use");
+  assert.doesNotMatch(stripLabel(1, 1), /products/);
 });

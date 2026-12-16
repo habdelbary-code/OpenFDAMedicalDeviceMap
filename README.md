@@ -77,6 +77,8 @@ docker compose up --build
 
 This starts PostgreSQL, loads `data/processed/devices.csv.gz` into it once, then serves the page at <http://127.0.0.1:8080> and the API documentation at <http://127.0.0.1:8080/docs>. Stop it with `docker compose down`; the database volume is kept.
 
+The API documentation pages (`/docs` and `/redoc`) are FastAPI's own. They load their scripts and styles from a public CDN, so they are exempt from the content security policy that every other page has. The dashboard itself makes no requests to other sites.
+
 The same image runs on its own with a read-only SQLite database built in, which is how it is deployed:
 
 ```bash

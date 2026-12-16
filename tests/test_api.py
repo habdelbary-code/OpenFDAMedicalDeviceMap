@@ -115,6 +115,9 @@ def test_security_headers_and_cache_on_api(client):
     response = client.get("/api/product-codes")
     assert response.headers["X-Content-Type-Options"] == "nosniff"
     assert response.headers["Referrer-Policy"] == "strict-origin-when-cross-origin"
+    assert response.headers["Strict-Transport-Security"] == "max-age=31536000"
+    assert response.headers["Cross-Origin-Opener-Policy"] == "same-origin"
+    assert "camera=()" in response.headers["Permissions-Policy"]
     assert response.headers["Content-Security-Policy"] == api.CSP
     assert response.headers["Cache-Control"] == "public, max-age=3600"
 
@@ -135,7 +138,15 @@ def test_docs_have_no_csp_but_keep_other_headers(client, path):
     response = client.get(path)
     assert response.status_code == 200
     assert "Content-Security-Policy" not in response.headers
-    assert response.headers["X-Content-Type-Options"] == "nosniff"
+    for name, value in api.SECURITY_HEADERS.items():
+        assert response.headers[name] == value
+
+
+@pytest.mark.parametrize("path", ["/", "/styles.css", "/api/product-codes/ZZZ", "/missing"])
+def test_security_headers_on_pages_files_and_errors(client, path):
+    response = client.get(path)
+    for name, value in api.SECURITY_HEADERS.items():
+        assert response.headers[name] == value
 
 
 def test_gzip_for_large_responses(client):

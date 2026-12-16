@@ -11,7 +11,6 @@ of distinct primary identifiers equals meta.results.total (decision D8).
 
 import argparse
 import json
-import os
 import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
@@ -19,24 +18,13 @@ from pathlib import Path
 import requests
 
 from device_map import config, openfda, settings
+from device_map.files import write_atomic
 
 MANIFEST = "manifest.json"
 
 
 class FetchError(RuntimeError):
     """The download cannot be trusted. Nothing is marked complete."""
-
-
-def write_atomic(path: Path, data: bytes) -> None:
-    """Write to a temporary file in the same folder, then rename it into place."""
-    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
-    try:
-        with os.fdopen(fd, "wb") as handle:
-            handle.write(data)
-        os.replace(tmp, path)
-    except BaseException:
-        Path(tmp).unlink(missing_ok=True)
-        raise
 
 
 def current_last_updated(s: requests.Session) -> str:

@@ -219,7 +219,7 @@ export function pageCount(total, perPage) {
 /** Plain-language label for the strip, read by screen readers. */
 export function stripLabel(singleUse, notLabelled) {
   const [filled] = stripCells(singleUse, notLabelled);
-  return `About ${filled} in every 100 products declared single-use`;
+  return `About ${filled} in every 100 records declared single-use`;
 }
 
 /**

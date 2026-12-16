@@ -10,14 +10,13 @@ data/processed/api_counts.csv only after every row has passed its checks.
 import csv
 import io
 import json
-import os
-import tempfile
 from dataclasses import astuple, dataclass, fields
 from pathlib import Path
 
 import requests
 
 from device_map import config, openfda, settings
+from device_map.files import write_atomic
 
 OUTPUT = settings.PROCESSED_DIR / "api_counts.csv"
 # .exact is required: the analysed field also matches "Not in Commercial Distribution"
@@ -110,18 +109,6 @@ def to_csv(rows: list[Row]) -> bytes:
     writer.writerow([f.name for f in fields(Row)])
     writer.writerows(astuple(r) for r in sorted(rows, key=lambda r: (r.code, r.population)))
     return buffer.getvalue().encode()
-
-
-def write_atomic(path: Path, data: bytes) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
-    try:
-        with os.fdopen(fd, "wb") as handle:
-            handle.write(data)
-        os.replace(tmp, path)
-    except BaseException:
-        Path(tmp).unlink(missing_ok=True)
-        raise
 
 
 def run(
